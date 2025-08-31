@@ -12,6 +12,14 @@
   "author": "",
   "license": "ISC",
   "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mallvirus/dependency-scanner.git"
+  },
+  "homepage": "https://github.com/mallvirus/dependency-scanner#readme",
+  "bugs": {
+    "url": "https://github.com/mallvirus/dependency-scanner/issues"
+  },
   "bin": {
     "dep-scan": "bin/dep-scan.js",
     "dependency-scanner": "bin/dep-scan.js"

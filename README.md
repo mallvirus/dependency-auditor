@@ -2,6 +2,8 @@
 
 Fast, lightweight dependency scanner for Node.js projects. Scans local folders or GitHub repos and reports outdated packages. Supports JSON/Markdown output and private repos with tokens.
 
+Repository: [mallvirus/dependency-scanner](https://github.com/mallvirus/dependency-scanner)
+
 ### Quick start
 Global install and run:
 ```bash
