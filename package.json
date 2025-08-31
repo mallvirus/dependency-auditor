@@ -1,0 +1,27 @@
+{
+  "name": "dependency-scanner",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node bin/dep-scan.js .",
+    "scan": "node bin/dep-scan.js",
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bin": {
+    "dep-scan": "bin/dep-scan.js",
+    "dependency-scanner": "bin/dep-scan.js"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "fs-extra": "^11.2.0",
+    "minimist": "^1.2.8",
+    "semver": "^7.6.3",
+    "tar": "^6.2.1",
+    "undici": "^6.19.8"
+  }
+}
