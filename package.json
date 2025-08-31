@@ -1,6 +1,6 @@
 {
-  "name": "dependency-scanner",
-  "version": "1.0.0",
+  "name": "dependency-auditor",
+  "version": "1.0.3",
   "description": "",
   "main": "src/index.js",
   "scripts": {
@@ -14,16 +14,24 @@
   "type": "commonjs",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mallvirus/dependency-scanner.git"
+    "url": "git+https://github.com/mallvirus/dependency-auditor.git"
   },
-  "homepage": "https://github.com/mallvirus/dependency-scanner#readme",
+  "homepage": "https://github.com/mallvirus/dependency-auditor#readme",
   "bugs": {
-    "url": "https://github.com/mallvirus/dependency-scanner/issues"
+    "url": "https://github.com/mallvirus/dependency-auditor/issues"
   },
   "bin": {
     "dep-scan": "bin/dep-scan.js",
-    "dependency-scanner": "bin/dep-scan.js"
+    "dependency-scanner": "bin/dep-scan.js",
+    "dependency-auditor": "bin/dep-scan.js"
   },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
   "dependencies": {
     "chalk": "^4.1.2",
     "fs-extra": "^11.2.0",

@@ -1,18 +1,16 @@
-# dependency-scanner
+# dependency-auditor
 
 Fast, lightweight dependency scanner for Node.js projects. Scans local folders or GitHub repos and reports outdated packages. Supports JSON/Markdown output and private repos with tokens.
 
-Repository: [mallvirus/dependency-scanner](https://github.com/mallvirus/dependency-scanner)
+Repository: [mallvirus/dependency-auditor](https://github.com/mallvirus/dependency-auditor)
 
 ### Quick start
 Global install and run:
 ```bash
-npm install -g dependency-scanner
+npm install -g dependency-auditor
 
-# Either alias works:
-dep-scan https://github.com/owner/repo --format json --out ./outdated.json
-# or
-dependency-scanner https://github.com/owner/repo --format json --out ./outdated.json
+# Show JSON in the terminal
+dependency-auditor https://github.com/owner/repo --format json
 ```
 
 Local usage:
@@ -20,6 +18,35 @@ Local usage:
 npm install
 npm start              # scans current folder
 npm run scan -- https://github.com/owner/repo
+```
+
+Include devDependencies or everything (JavaScript):
+```bash
+dependency-auditor https://github.com/owner/repo --dev --format json
+dependency-auditor https://github.com/owner/repo --all --format json
+```
+
+Strict mode (flag even when range satisfies latest):
+```bash
+dependency-auditor https://github.com/owner/repo --all --strict --format json
+```
+
+Python, Java, Ruby, C#, Go:
+```bash
+# Python only (requirements*.txt / pyproject.toml)
+dependency-auditor https://github.com/owner/python-repo --lang py --format json
+
+# Java only (pom.xml / Gradle)
+dependency-auditor https://github.com/owner/java-repo --lang java --format json
+
+# Ruby only (Gemfile)
+dependency-auditor https://github.com/owner/ruby-repo --lang rb --format json
+
+# C# only (.csproj)
+dependency-auditor https://github.com/owner/csharp-repo --lang cs --format json
+
+# Go only (go.mod)
+dependency-auditor https://github.com/owner/go-repo --lang go --format json
 ```
 
 Programmatic:
@@ -40,15 +67,17 @@ const { runCli } = require('./src/index');
 
 ### CLI usage
 ```bash
-dep-scan <path-or-github-url> [--dev] [--peer] [--optional] [--all] \
-  [--format console|json|md] [--out path]
+dep-scan <path-or-github-url> [--lang auto|js|py|java] [--dev] [--peer] [--optional] [--all] \
+  [--strict] [--format console|json|md] [--out path]
 ```
 - `--dev`: include devDependencies
 - `--peer`: include peerDependencies
 - `--optional`: include optionalDependencies
 - `--all`: include all sections
+- `--strict`: mark as outdated unless exactly equal to latest
 - `--format`: output type (default: console)
 - `--out`: output file for json/md
+- `--lang`: choose which ecosystems to scan (default: auto)
 
 Examples:
 ```bash

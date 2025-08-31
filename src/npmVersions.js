@@ -22,7 +22,8 @@ function normalizeRange(range) {
   return cleaned;
 }
 
-async function checkOutdated(pkgJson, sections) {
+async function checkOutdated(pkgJson, sections, opts = {}) {
+  const mode = opts.mode === "latest" ? "latest" : "range";
   const results = [];
   for (const section of sections) {
     const deps = pkgJson[section] || {};
@@ -43,7 +44,20 @@ async function checkOutdated(pkgJson, sections) {
         isOutdated = current.replace(/^\^|~|>=|<=|\s/g, "") !== latest;
         reason = semver.valid(latest) ? "non-semver-range" : "unknown";
       } else {
-        isOutdated = !semver.satisfies(latest, current, { includePrerelease: false });
+        if (mode === "range") {
+          isOutdated = !semver.satisfies(latest, current, { includePrerelease: false });
+        } else {
+          const cleaned = current.replace(/^\^|~|>=|<=|\s/g, "");
+          isOutdated = cleaned !== latest;
+          if (!isOutdated) {
+            // If equal, it's fine; if range still satisfies but differs, mark as strict
+            const differsButSatisfies = semver.satisfies(latest, current, { includePrerelease: false }) && cleaned !== latest;
+            if (differsButSatisfies) {
+              isOutdated = true;
+            }
+          }
+          reason = "strict";
+        }
       }
       results.push({ section, name, current, latest, isOutdated, reason });
     }
